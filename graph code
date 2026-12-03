@@ -1,0 +1,30 @@
+head(data)
+
+library(ggplot2)
+
+model <- lm(Goals ~ xG, data=data)
+summary(model)
+
+ggplot(data, aes(x = xG, y = Goals)) + 
+  geom_point(color = "blue", size = 3) +
+  geom_smooth(method = "lm", formula = y~x, color = "red", se = FALSE) +
+
+  labs(
+    title = "Expected Goals vs. Actual Goals",
+    x = "Expected Goals (xG)",
+    y = "Actual Goals Scored"
+  ) 
+
+data$Residuals <- residuals(model)
+data$Predicted <- fitted(model)
+
+ggplot(data, aes(x = Predicted, y = Residuals)) +
+  geom_point(color = "blue", size = 3) +
+  geom_hline(yintercept = 0,
+             linetype = "solid", color = "red") +
+  labs(
+    title = "Residual Plot",
+    subtitle = "Premier League Expected Goals Model",
+    x = "Predicted Goals",
+    y = "Residuals"
+  )
