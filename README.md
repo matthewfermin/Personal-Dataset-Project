@@ -18,3 +18,6 @@ The regression model gave back an equation of ŷ = 2.28284 + 0.89386x where ŷ
 ![Residual Plot](Residual_Plot.png) 
 
 The residual plot shows a random scatter, supporting the appropriateness of the linear fit. More importantly though, I would like to focus on the relatively big range of residuals (-4 to 4). The residual plot shows how some players overperformed relative to the regression model they had (positive residuals) and also shows how some players underperformed relative to the regression model (negative residuals), but does this mean that the players who overperformed are better finishers than the players who underperformed?-- Not necessarily, some caveats of expected goals include are the fact that it does not account for goalkeeper quality or the quality of the finisher, misses pre-shot work (movement that led to the shot), and is skewed with penalties and rebounds. Overall, expected goals (xG) are a great way to understand the quality and quantity of a player's scoring opportunities, but they have some key caveats that can misrepresent a player. 
+
+## Limitations
+
