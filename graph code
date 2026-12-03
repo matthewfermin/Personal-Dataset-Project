@@ -1,3 +1,16 @@
+install.packages("ISAR")
+library(ISAR)
+
+data("epl_player_stats_2024")
+
+write.csv(epl_player_stats_2024,
+          "epl_player_stats_2024.csv",
+          row.names = FALSE)
+
+data <- read.csv(file.choose())
+
+
+
 head(data)
 
 library(ggplot2)
@@ -28,3 +41,4 @@ ggplot(data, aes(x = Predicted, y = Residuals)) +
     x = "Predicted Goals",
     y = "Residuals"
   )
+*
